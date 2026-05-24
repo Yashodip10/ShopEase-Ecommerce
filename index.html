@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase – Product Catalog</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="logo">🛒 ShopEase</div>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="cart.html"
+          >Cart <span id="cart-count" class="badge">0</span></a
+        >
+        <a href="orders.html">Orders</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Welcome to <span>ShopEase</span></h1>
+        <p>
+          Discover quality products at the best prices. Add to cart and order
+          instantly.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEARCH & FILTER -->
+    <section class="controls">
+      <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search products..."
+        oninput="filterProducts()"
+      />
+      <select id="category-filter" onchange="filterProducts()">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="clothing">Clothing</option>
+        <option value="groceries">Groceries</option>
+        <option value="accessories">Accessories</option>
+      </select>
+    </section>
+
+    <!-- PRODUCTS GRID -->
+    <section class="products-section">
+      <h2 class="section-title">Our Products</h2>
+      <div class="products-grid" id="products-grid">
+        <!-- Products inserted by JS -->
+      </div>
+    </section>
+
+    <!-- CART TOAST -->
+    <div id="toast" class="toast hidden">✅ Item added to cart!</div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>
+        © 2026 ShopEase | K.K. Wagh Institute – FYMCA Industry Project |
+        Magnaquest Technologies
+      </p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

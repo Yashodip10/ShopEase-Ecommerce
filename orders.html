@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase – Orders</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">🛒 ShopEase</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="cart.html"
+          >Cart <span id="cart-count" class="badge">0</span></a
+        >
+        <a href="orders.html" class="active">Orders</a>
+      </nav>
+    </header>
+
+    <div class="page-container">
+      <h2 class="page-title">📋 Order History</h2>
+      <div id="orders-list"></div>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 ShopEase | K.K. Wagh Institute – FYMCA Industry Project</p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const orders = JSON.parse(
+          localStorage.getItem("shopease_orders") || "[]",
+        );
+        const container = document.getElementById("orders-list");
+
+        if (orders.length === 0) {
+          container.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:4rem">📭</div>
+        <h3>No orders yet</h3>
+        <p style="margin-bottom:1.5rem">Place your first order to see it here.</p>
+        <a href="index.html" class="btn-primary" style="text-decoration:none;padding:0.75rem 2rem">Shop Now</a>
+      </div>`;
+          return;
+        }
+
+        container.innerHTML = orders
+          .map((order) => {
+            const date = new Date(order.timestamp).toLocaleString("en-IN");
+            const rows = order.items
+              .map(
+                (i) =>
+                  `<tr>
+        <td>${i.name}</td>
+        <td>₹${i.price.toLocaleString("en-IN")}</td>
+        <td>${i.qty}</td>
+        <td>₹${i.subtotal.toLocaleString("en-IN")}</td>
+       </tr>`,
+              )
+              .join("");
+
+            return `
+      <div class="order-card">
+        <div class="order-header">
+          <div>
+            <div class="order-id">${order.orderId}</div>
+            <div class="order-date">${date} &nbsp;|&nbsp; ${order.customer.name} &nbsp;|&nbsp; ${order.customer.city}</div>
+          </div>
+          <span class="order-status">${order.status}</span>
+        </div>
+        <table class="order-items-table">
+          <thead>
+            <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="order-total">Grand Total: ₹${order.totalAmount.toLocaleString("en-IN")}</div>
+      </div>
+    `;
+          })
+          .join("");
+      });
+    </script>
+  </body>
+</html>
